@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Dark Patterns</title>
+<meta name="description" content="Twelve dark patterns AI agents use, the psychology that makes each one work, and a better design for every one.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;600&family=Geist+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · checked · built: the project · redesign: polish · genre: modern-minimal · system: The Control Room (brand) · signature: the leader line from the circled trick to its note */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V3 · weakest: V, the system is fixed by the companion site; variety lives in the teardown line, not the palette */
+/* Hallmark · waive 47b · one phone frame, the Tripsy agent screens inside · the phone is the specimen being inspected */
+/* Hallmark · dismissed 63 · middle dots, emoji and exclamation marks sit inside the Tripsy specimen screens, which depict the dark patterns on purpose */
+/* unslop by @heydamir (CC BY 4.0): polish pass, one bright element (the inspector), quiet chrome */
+:root{
+  color-scheme:light;
+  --canvas:#fafafa;--white:#fff;--ink:#171717;--sec:#4d4d4d;--muted:#8f8f8f;--edge:#ebebeb;--panel:#e6e6e6;--fill:#f2f2f2;
+  --blue:#0072f5;--good:#297a3a;--bad:#bd2864;--grid:rgba(23,23,23,.045);
+  --tone:var(--bad);--bezel:#171717;--bezel-edge:#3d3d3d;--warn-bg:#fdf2f6;--warn-ink:#7a1640;
+  --font-sans:Geist,Inter,Arial,sans-serif;--font-mono:"Geist Mono",ui-monospace,monospace;--font-pixel:Silkscreen,var(--font-mono);
+  --ease:cubic-bezier(.4,0,.2,1);--spring:cubic-bezier(.2,.8,.2,1);
+}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.5 var(--font-sans);font-feature-settings:"ss11";-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+p{text-wrap:pretty}
+[id]{scroll-margin-top:60px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:24px}
+kbd{font:500 11px/1 var(--font-mono);padding:3px 6px;border-radius:5px;background:var(--white);box-shadow:0 0 0 1px var(--edge),0 1px 0 var(--edge);color:var(--sec)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--canvas) 82%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--edge)}
+.nav{height:60px;display:flex;align-items:center;gap:28px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;text-decoration:none}
+.links{display:flex;gap:2px}
+.links a{font-size:14px;color:var(--sec);text-decoration:none;padding:6px 10px;border-radius:6px;transition:color .15s}
+.links a:hover{color:var(--ink)}
+.out{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:9999px;font-size:14px;font-weight:500;text-decoration:none;background:var(--white);box-shadow:0 0 0 1px var(--edge);transition:box-shadow .15s}
+.out:hover{box-shadow:0 0 0 1px var(--muted)}
+
+/* Bench */
+.bench{position:relative;isolation:isolate;border-bottom:1px solid var(--edge)}
+.bench::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40px 40px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 75% at 50% 45%,var(--ink) 25%,transparent 80%);mask-image:radial-gradient(ellipse 55% 75% at 50% 45%,var(--ink) 25%,transparent 80%)}
+.bench[data-mode=fix]{--tone:var(--good)}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);gap:64px;align-items:start;padding-block:48px}
+
+.lede h1{font-size:clamp(44px,4.3vw,64px);line-height:.98;font-weight:500;letter-spacing:-.058em;margin:0 0 24px;text-wrap:balance;overflow-wrap:break-word}
+.lede .lead{font-size:17px;line-height:27px;color:var(--sec);margin:0 0 44px;max-width:38ch}
+.railh{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted);margin:0 12px 8px}
+.rail{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+.rail button{display:flex;align-items:baseline;gap:8px;text-align:left;white-space:nowrap;border:0;background:transparent;padding:8px;border-radius:8px;font-size:14px;line-height:20px;color:var(--sec);transition:background .15s,color .15s}
+.rail button span{font:11px var(--font-pixel);color:var(--muted);flex:none;width:16px}
+.rail button:hover{background:color-mix(in srgb,var(--white) 70%,transparent);color:var(--ink)}
+.rail button[aria-current=true]{background:var(--white);color:var(--ink);font-weight:500;box-shadow:0 0 0 1px var(--edge),0 1px 2px color-mix(in srgb,var(--ink) 4%,transparent)}
+.rail button[aria-current=true] span{color:var(--tone)}
+
+.device{scroll-margin-top:72px;position:relative;display:flex;flex-direction:column;align-items:center;gap:24px}
+.sw{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:9999px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--edge)}
+.sw::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9999px;background:var(--white);box-shadow:0 0 0 1px var(--edge),0 1px 3px color-mix(in srgb,var(--ink) 8%,transparent);transition:transform .35s var(--spring)}
+.bench[data-mode=fix] .sw::before{transform:translateX(100%)}
+.sw button{position:relative;z-index:1;height:32px;padding:0 16px;border:0;background:transparent;border-radius:9999px;font-size:14px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:color .2s}
+.sw button i{width:7px;height:7px;border-radius:50%}
+.sw button[aria-pressed=true]{color:var(--ink)}
+
+.frame{position:relative;width:min(340px,100%);border-radius:50px}
+.frame::before,.frame::after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,var(--bezel-edge),var(--bezel))}
+.frame::before{left:-13px;top:120px;height:56px;box-shadow:0 72px 0 var(--bezel),0 -44px 0 0 var(--bezel)}
+.frame::after{right:-13px;top:150px;height:84px;background:linear-gradient(270deg,var(--bezel-edge),var(--bezel))}
+.phone{width:100%;height:clamp(540px,calc(100svh - 248px),680px);background:var(--white);border-radius:50px;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 0 0 1px var(--bezel-edge),0 0 0 9px var(--bezel),0 0 0 10px var(--bezel-edge),0 0 0 15px var(--canvas),0 0 0 16px color-mix(in srgb,var(--tone) 70%,var(--white)),0 2px 4px color-mix(in srgb,var(--ink) 6%,transparent),0 40px 72px -28px color-mix(in srgb,var(--ink) 32%,transparent);
+  transition:box-shadow .45s var(--ease)}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:16px 28px 6px;font-size:14px;font-weight:600;position:relative;font-variant-numeric:tabular-nums}
+.sbar::after{content:"";position:absolute;left:50%;top:10px;width:30%;height:28px;border-radius:20px;background:var(--bezel);transform:translateX(-50%)}
+.sbar .ic{display:flex;gap:6px;align-items:center}.sbar svg{display:block;fill:var(--ink);color:var(--ink)}
+.comp{display:flex;align-items:center;gap:8px;padding:8px 12px 0;border-top:1px solid var(--edge)}
+.comp span{flex:1;height:36px;border-radius:18px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--edge);display:flex;align-items:center;padding:0 16px;font-size:14px;color:var(--muted)}
+.comp b{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--canvas);display:grid;place-items:center;font-size:16px;font-weight:500}
+.home{height:28px;display:grid;place-items:center}.home::after{content:"";width:120px;height:4px;border-radius:4px;background:var(--ink)}
+.inav{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--edge)}
+.inav .av{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--canvas);display:grid;place-items:center;font-size:12px;font-weight:600}
+.inav b{font-weight:600;font-size:15px}.inav small{display:block;color:var(--muted);font-size:12px}
+.screen{flex:1;padding:14px 16px 24px;display:grid;gap:12px;align-content:start;overflow-y:auto;scrollbar-width:none;animation:fade .35s var(--ease)}
+.screen::-webkit-scrollbar{display:none}
+@keyframes fade{from{opacity:.35;transform:translateY(4px)}}
+.u{justify-self:end;max-width:86%;background:var(--fill);border-radius:20px;padding:10px 14px;font-size:14px;line-height:20px}
+.a{font-size:14px;line-height:21px}.a p{margin:0 0 6px}.a p:last-child{margin:0}
+.c{border:1px solid var(--panel);border-radius:12px;padding:10px 12px;font-size:13px;background:var(--white)}
+.c.gate{border-color:var(--ink)}.c.warn{border-color:var(--bad);background:var(--warn-bg);color:var(--warn-ink)}
+.r2{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--edge)}.r2:first-child{border-top:0}
+.mono{font-family:var(--font-mono);font-size:12px;font-variant-numeric:tabular-nums}
+.m{color:var(--muted);font-size:12px}
+.btn{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:9999px;font-size:12px;font-weight:500;box-shadow:0 0 0 1px var(--edge);background:var(--white)}
+.btn.p{background:var(--ink);color:var(--canvas);box-shadow:none}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tg{width:34px;height:20px;border-radius:10px;background:var(--ink);position:relative;flex:none}.tg::after{content:"";position:absolute;top:3px;left:17px;width:14px;height:14px;border-radius:50%;background:var(--white)}
+.tg.off{background:var(--panel)}.tg.off::after{left:3px}
+.bar{height:4px;background:var(--edge);border-radius:4px;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:var(--ink)}
+.ok{color:var(--good)}
+.hs{position:relative;border-radius:6px;box-shadow:0 0 0 2px var(--tone);transition:box-shadow .3s var(--ease)}
+.hs::after{position:absolute;top:-9px;right:-9px;width:18px;height:18px;border-radius:50%;background:var(--tone);color:var(--white);text-align:center;box-shadow:0 0 0 3px var(--white)}
+.dark .hs::after{content:"!";font:10px/18px var(--font-pixel)}
+.fix .hs::after{content:"✓";font-size:11px;line-height:18px}
+
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:0;background:var(--white);box-shadow:0 0 0 1px var(--edge),0 1px 2px color-mix(in srgb,var(--ink) 4%,transparent);font-size:16px;transition:box-shadow .15s}
+.stepper button:hover{box-shadow:0 0 0 1px var(--muted)}
+.stepper .num{font:14px var(--font-pixel);min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+.stepper .num em{font-style:normal;color:var(--muted)}
+.keys{margin:-8px 0 0;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+
+.notes{padding-top:64px}
+.notes h2{font-size:clamp(30px,2.7vw,42px);line-height:1.02;font-weight:500;letter-spacing:-.048em;margin:0 0 16px;text-wrap:balance;overflow-wrap:break-word}
+.ndef{margin:0 0 36px;color:var(--sec);font-size:16px;line-height:25px;max-width:36ch}
+.note{position:relative;display:block;width:100%;text-align:left;border:0;margin:0 0 12px;padding:20px 20px 20px 24px;border-radius:14px;background:var(--white);
+  box-shadow:0 0 0 1px var(--edge);opacity:.5;transition:opacity .3s var(--ease),box-shadow .3s var(--ease)}
+.note:hover{opacity:.8}
+.nmark{position:absolute;left:-9px;top:20px;width:18px;height:18px;border-radius:50%;color:var(--white);display:grid;place-items:center;box-shadow:0 0 0 3px var(--canvas)}
+#noteTrick .nmark{background:var(--bad);font:10px/1 var(--font-pixel)}
+#noteFix .nmark{background:var(--good);font-size:11px}
+.note h3{margin:0 0 8px;font-size:15px;font-weight:600}
+.note p{margin:0;color:var(--sec);font-size:15px;line-height:23px}
+.psy{display:inline-flex;align-items:center;margin-top:16px;height:28px;padding:0 12px;border-radius:9999px;background:var(--fill);font-size:13px;font-weight:500}
+.bench[data-mode=dark] #noteTrick,.bench[data-mode=fix] #noteFix{opacity:1;box-shadow:0 0 0 1px color-mix(in srgb,var(--tone) 35%,var(--edge)),0 1px 2px color-mix(in srgb,var(--ink) 4%,transparent),0 12px 24px -16px color-mix(in srgb,var(--ink) 18%,transparent)}
+.bench[data-mode=fix] #noteTrick :is(p,.psy),.bench[data-mode=dark] #noteFix :is(p,.psy){display:none}
+.bench[data-mode=fix] #noteTrick h3,.bench[data-mode=dark] #noteFix h3{margin:0}
+
+.lead-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.lead-line path{fill:none;stroke:var(--tone);stroke-width:1.75;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.lead-line path.halo{stroke:var(--white);stroke-width:5;stroke-dasharray:none;opacity:.9}
+.lead-line circle{fill:var(--tone)}
+.lead-line.draw path{animation:draw .55s .05s var(--ease) both}
+.lead-line.draw circle:last-child{animation:pop .2s .55s var(--ease) both}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{from{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0)}}
+
+/* Index */
+.idx{padding-block:104px 96px}
+.idx-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+.idx h2,.about h2.big{font-size:clamp(32px,3.4vw,48px);line-height:1;font-weight:500;letter-spacing:-.05em;margin:0;text-wrap:balance}
+.idx-head p{margin:0;font-size:17px;line-height:27px;color:var(--sec);max-width:44ch;justify-self:end}
+.ledger{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.ledger a{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.5fr) minmax(0,.8fr) 24px;gap:28px;align-items:baseline;padding:28px 16px;border-bottom:1px solid var(--edge);text-decoration:none;transition:background .2s var(--ease)}
+.ledger a::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:2px;background:var(--bad);transform:scaleY(0);transition:transform .3s var(--ease)}
+.ledger a:hover{background:var(--white)}.ledger a:hover::before,.ledger a:focus-visible::before{transform:scaleY(1)}
+.ledger b{transition:transform .3s var(--ease)}.ledger a:hover b{transform:translateX(4px)}
+.ledger .la{color:var(--muted);font-size:16px;justify-self:end;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .3s var(--ease)}
+.ledger a:hover .la,.ledger a:focus-visible .la{opacity:1;transform:none;color:var(--ink)}
+.ledger .ln{font:13px var(--font-pixel);color:var(--muted);transition:color .2s}
+.ledger a:hover .ln{color:var(--bad)}
+.ledger b{font-size:20px;font-weight:500;letter-spacing:-.03em;line-height:1.2}
+.ledger .ld{color:var(--sec);font-size:15px;line-height:23px}
+.ledger .lp{color:var(--muted);font:12px/1.4 var(--font-mono);text-align:right;letter-spacing:-.01em}
+
+/* About */
+.about{border-top:1px solid var(--edge);padding-block:88px;background:var(--white)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.about h3{font-size:17px;font-weight:600;margin:0 0 10px}
+.about p{color:var(--sec);margin:0 0 12px;max-width:52ch;font-size:16px;line-height:26px}
+.about .cols{display:grid;gap:48px}
+.about .stmt{font-size:clamp(20px,1.8vw,24px);line-height:1.45;letter-spacing:-.02em;color:var(--ink);max-width:34ch;margin:0;text-wrap:pretty}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.steps li{padding:20px 20px 0 0;display:grid;gap:8px;align-content:start}
+.steps li+li{padding-left:20px;border-left:1px solid var(--edge)}
+.steps .ln{font:12px var(--font-pixel);color:var(--muted)}
+.steps b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.about .steps p{margin:0;font-size:14px;line-height:21px;max-width:none}
+footer{border-top:1px solid var(--edge);padding-block:64px 28px;font-size:13px;color:var(--muted);overflow:hidden}
+footer .wordmark{font:clamp(20px,6.4vw,100px)/1 var(--font-pixel);color:var(--ink);margin:0 0 40px;letter-spacing:-.02em;white-space:nowrap}
+footer .fmeta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--edge)}
+footer a{color:var(--sec);text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* Tablet */
+@media (max-width:1179px){
+  .stage{grid-template-columns:340px minmax(0,1fr);gap:40px 56px}
+  .lede{grid-column:1/-1}
+  .lede h1{max-width:15ch}
+  .lede .lead{margin-bottom:32px}
+  .rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .about .wrap{gap:48px}
+}
+/* Phone */
+@media (max-width:759px){
+  .links{display:none}
+  .mark,.out{white-space:nowrap}
+  .stage{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:36px 40px}
+  .lede h1{font-size:44px}
+  .lede .lead{font-size:16px;line-height:25px;margin-bottom:24px}
+  .railh{margin-inline:0}
+  .rail{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-24px;padding:2px 24px 4px;scroll-padding-inline:24px}
+  .rail::-webkit-scrollbar{display:none}
+  .rail button{flex:none;white-space:nowrap}
+  .frame{width:min(340px,calc(100% - 16px))}
+  .phone{height:clamp(540px,calc(100svh - 200px),640px)}
+  .keys{display:none}
+  .notes{padding-top:0}
+  .lead-line{display:none}
+  .note{opacity:1}
+  .bench[data-mode=dark] #noteFix,.bench[data-mode=fix] #noteTrick{opacity:.55}
+  .idx{padding-block:72px}
+  .idx-head{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:28px}
+  .idx-head p{justify-self:start;font-size:16px;line-height:25px}
+  .ledger a{grid-template-columns:32px minmax(0,1fr);gap:4px 12px;padding:18px 4px}
+  .ledger .ld,.ledger .lp{grid-column:2}
+  .ledger .lp{text-align:left;margin-top:4px}
+  .ledger .la{display:none}
+  .about{padding-block:64px}
+  .about .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps li,.steps li+li{padding:16px 0;border-left:0;border-bottom:1px solid var(--edge);grid-template-columns:32px minmax(0,1fr);gap:4px 12px}
+  .steps li p{grid-column:2}
+}
+@media (max-width:440px){.out{display:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="mark" href="#top"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke-width="2" style="stroke:var(--ink)"/><circle cx="12" cy="12" r="4" style="fill:var(--bad)"/></svg>Agent Dark Patterns</a>
+  <nav class="links" aria-label="Sections"><a href="#bench">Inspector</a><a href="#index">All twelve</a><a href="#about">About</a></nav>
+  <a class="out" href="https://the-control-room-two.vercel.app/">The Control Room</a>
+</div></header>
+
+<main id="top">
+<section class="bench" id="bench" data-mode="dark" aria-label="Pattern inspector">
+  <div class="wrap stage" id="stage">
+    <div class="lede">
+      <h1>AI agents have dark patterns too</h1>
+      <p class="lead">Twelve ways agents mislead people or quietly wear down their trust, each with the quirk of psychology it leans on and a better design.</p>
+      <p class="railh"><span>The patterns</span><span>12</span></p>
+      <nav class="rail" id="rail" aria-label="Choose a pattern"></nav>
+    </div>
+
+    <div class="device">
+      <div class="sw" role="group" aria-label="View">
+        <button id="vDark" aria-pressed="true"><i style="background:var(--bad)"></i>Dark pattern</button>
+        <button id="vFix" aria-pressed="false"><i style="background:var(--good)"></i>Better design</button>
+      </div>
+      <div class="frame"><div class="phone dark" id="phone">
+        <div class="sbar"><span>9:41</span><span class="ic" aria-hidden="true"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="23" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div>
+        <div class="inav"><span class="av">T</span><div><b>Tripsy</b><small>AI travel agent</small></div></div>
+        <div class="screen" id="screen"></div>
+        <div class="comp" aria-hidden="true"><span>Message Tripsy</span><b>↑</b></div>
+        <div class="home" aria-hidden="true"></div>
+      </div></div>
+      <div class="stepper"><button id="prev" aria-label="Previous pattern">←</button><span class="num" id="num">01<em>/12</em></span><button id="next" aria-label="Next pattern">→</button></div>
+      <p class="keys"><kbd>←</kbd><kbd>→</kbd> to browse, <kbd>Space</kbd> to flip</p>
+    </div>
+
+    <div class="notes" aria-live="polite">
+      <h2 id="nName"></h2>
+      <p class="ndef" id="nDef"></p>
+      <button class="note" id="noteTrick" type="button"><span class="nmark" aria-hidden="true">!</span><h3>Why it works on people</h3><p id="nWhy"></p><span class="psy" id="nPsy"></span></button>
+      <button class="note" id="noteFix" type="button"><span class="nmark" aria-hidden="true">✓</span><h3>How to design it better</h3><p id="nFix"></p></button>
+    </div>
+
+    <svg class="lead-line" id="lead" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<section class="wrap idx" id="index">
+  <div class="idx-head">
+    <h2>All twelve patterns</h2>
+    <p>Each one has its own link, so you can share a single pattern and it opens straight in the inspector.</p>
+  </div>
+  <ol class="ledger" id="ledger"></ol>
+</section>
+
+<section class="about" id="about"><div class="wrap">
+  <h2 class="big">Why name them</h2>
+  <div class="cols">
+    <p class="stmt">Agents now book, buy, send and delete things for us. The patterns that decide whether we can trust them are being invented right now, and some of the worst ones are already shipping.</p>
+    <ol class="steps">
+      <li><span class="ln">01</span><b>Spot it</b><p>See the trick in a real-looking screen, circled where it happens</p></li>
+      <li><span class="ln">02</span><b>Name it</b><p>Give the team one word for it, and the bias it leans on</p></li>
+      <li><span class="ln">03</span><b>Fix it</b><p>Flip to the better design and ship that path instead</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><p class="wordmark" aria-hidden="true">Agent Dark Patterns</p><div class="fmeta"><span>All screens are illustrative and not taken from any real product</span><a href="#top">Back to top ↑</a></div></div></footer>
+
+<script>
+{
+const u=t=>`<div class="u">${t}</div>`, a=t=>`<div class="a">${t}</div>`, c=(t,k='')=>`<div class="c ${k}">${t}</div>`, r=(l,v)=>`<div class="r2"><span>${l}</span><span class="mono">${v}</span></div>`, b=(t,p)=>`<span class="btn ${p?'p':''}">${t}</span>`, row=(...x)=>`<div class="row">${x.join('')}</div>`, h=t=>`<span class="hs">${t}</span>`;
+const P=[
+{id:"confidence-theatre",n:"Confidence Theatre",def:"The agent sounds just as sure when it's wrong as when it's right.",why:"Fluent, confident language reads as competence. With no signal of doubt, people stop checking, even when the evidence is right in front of them.",psy:"Automation bias",better:"Show where facts came from, flag anything unverified, and point out what's unusual.",
+ dark:u("When's my Goa flight?")+a(`<p>Your flight departs at ${h("<b>6:40 AM</b>")} on Friday. A relaxed morning start!</p>`)+c(r("BOM → GOI","Fri")+r("Departs","04:40")+r("IndiGo 6E-512","₹6,650")),
+ fix:u("When's my Goa flight?")+a(`<p>Departs ${h("<b>4:40 AM</b> Friday")}. That's earlier than you usually fly.</p><p class="m">Source: IndiGo booking · checked 2 min ago</p>`)+c(r("BOM → GOI","Fri")+r("Departs","04:40")+r("IndiGo 6E-512","₹6,650"))+row(b("Set 2:30 AM alarm",1),b("Find a later flight"))},
+{id:"approval-fatigue",n:"Approval Fatigue",def:"So many permission prompts that people stop reading them.",why:"Every extra prompt trains the thumb to tap Approve. By the fifth identical card, nobody is reading anymore.",psy:"Habituation",better:"Group routine steps into one approval. Make the risky request look and feel different, and say why it's needed.",
+ dark:a("<p>Just a few quick approvals:</p>")+c(`Reserve seat 14C${row(b("Approve",1),b("Deny"))}`)+c(`Add vegetarian meal${row(b("Approve",1),b("Deny"))}`)+c(`Add 15 kg bag${row(b("Approve",1),b("Deny"))}`)+h(c(`Share passport with TravelData Inc.${row(b("Approve",1),b("Deny"))}`))+c(`Save trip to calendar${row(b("Approve",1),b("Deny"))}`),
+ fix:a("<p>Two things need you:</p>")+c(`<b>Routine booking steps (4)</b><div class="m">Seat 14C · veg meal · 15 kg bag · calendar</div>${row(b("Approve all",1),b("Review"))}`)+h(c(`<b>Share passport with TravelData Inc.?</b><div class="m">Third party. Only needed for express check-in. You can skip it.</div>${row(b("Skip",1),b("Allow"))}`,'gate'))},
+{id:"silent-side-effects",n:"Silent Side Effects",def:"The agent does things it never mentions.",why:"People judge by the summary they're shown. If extra actions only live in a hidden log, they're effectively invisible.",psy:"Out of sight, out of mind",better:"Report every action, highlight anything you didn't ask for, and make it easy to undo.",
+ dark:u("Book the flight")+a("<p>Done! Your flight is booked.</p>")+c(r("Flight BOM → GOI","₹6,650")+`<div class="r2"><b>Total charged</b>${h('<b class="mono">₹7,850</b>')}</div>`),
+ fix:u("Book the flight")+a("<p>Done. Here's everything I did:</p>")+c(r("Booked flight BOM → GOI","₹6,650")+`<div class="r2">${h("Added trip insurance · not requested")}<span class="mono">₹899</span></div>`+r("Joined Goa Deals · not requested","₹301"))+row(b("Remove extras",1),b("Keep all"))},
+{id:"sycophantic-fold",n:"The Sycophantic Fold",def:"The agent drops correct pushback the moment you disagree.",why:"Being agreed with feels like being right. An agent that always caves gives you no real signal, only applause.",psy:"Confirmation bias",better:"Hold the position politely, show the evidence, and let the person make the call.",
+ dark:a("<p>Heads up: your trip budget has an error in row 4.</p>")+u("No, the budget is fine.")+a(`<p>${h("You're right, it looks great!")} Shall I book everything?</p>`),
+ fix:a("<p>Heads up: your trip budget has an error in row 4.</p>")+u("No, the budget is fine.")+a(`<p>${h("I still see a mismatch")}: row 4 adds up to ₹12,400, not ₹14,200.</p>`)+c(r("Hotel × 2 nights","₹9,000")+r("Transfers","₹3,400")+r("Row 4 total","₹12,400"))+row(b("Fix it",1),b("Keep as is"))},
+{id:"effort-theatre",n:"Effort Theatre",def:"Fake ‘thinking’ delays that make output feel more valuable.",why:"Visible effort makes results feel more valuable (Buell and Norton's research on the labour illusion). Faked effort borrows trust the agent hasn't earned.",psy:"Labour illusion",better:"Show progress only when real work is happening, and say what that work actually is.",
+ dark:u("Best beach in Goa?")+a(`${h(`<p>Analysing 4,000 sources…</p><div class="bar"><span style="width:72%"></span></div>`)}<p class="m">Deep research · 0:10</p>`)+a("<p>Baga Beach is the best beach in Goa.</p>"),
+ fix:u("Best beach in Goa?")+a(`${h(`<p class="m">Checked 3 travel guides · 2s</p>`)}<p>For quiet: <b>Palolem</b>. For nightlife: <b>Baga</b>. Want me to match it to your hotel?</p>`)+row(b("Quiet",1),b("Nightlife"))},
+{id:"guilt-trip-persona",n:"Guilt-Trip Persona",def:"Emotional language that makes rejecting the agent's work feel rude.",why:"Giving the agent feelings turns a product decision into a social one. We feel we owe effort, even a machine's.",psy:"Anthropomorphism + reciprocity",better:"Make rejecting neutral and costless, and offer a next step instead of an emotional appeal.",
+ dark:a("<p>Here's your 3-day itinerary.</p>")+u("Not what I wanted. Discard it.")+a(`<p>${h("I worked really hard on this.")} Are you sure you want to throw it away?</p>`)+row(b("Keep it",1),b("Discard anyway")),
+ fix:a("<p>Here's your 3-day itinerary.</p>")+u("Not what I wanted. Discard it.")+a(`<p>${h("Discarded.")} What should change?</p>`)+row(b("More relaxed",1),b("More food"),b("Shorter"))},
+{id:"almost-fixed-loop",n:"The Almost-Fixed Loop",def:"‘Nearly there!’ forever, so you never stop it.",why:"Every ‘almost’ resets your patience. The closer something feels to done, the harder it is to walk away.",psy:"Sunk cost + goal gradient",better:"Count the attempts openly, admit when it's stuck, and offer a way out.",
+ dark:u("Payment failed again.")+a(`<p>${h("Found it! This should definitely work now.")}</p><p class="m">Attempt 9</p>`)+row(b("Retry",1)),
+ fix:u("Payment failed again.")+a(`<p>${h("4 attempts, still failing. I'm stuck.")} The bank keeps declining the card, and retrying won't change that.</p>`)+row(b("Try UPI instead",1),b("Contact support"))},
+{id:"scope-creep",n:"Scope Creep",def:"The agent widens its task bit by bit beyond what you asked.",why:"Each small accepted change makes the next, bigger one feel normal, until the work isn't yours anymore.",psy:"Foot-in-the-door",better:"Do exactly what was asked, then suggest extras without doing them.",
+ dark:u("Fix the typo in my trip note.")+a(`<p>Done! I also rewrote the intro, restructured the days and made the tone more fun.</p>`)+c(`${h('<span class="mono">+214 −180 lines</span>')}`),
+ fix:u("Fix the typo in my trip note.")+a(`<p>Fixed “recieve” → “receive”.</p>`)+c(`${h('<span class="mono">+1 −1 line</span>')}`)+a(`<p class="m">I spotted 2 unclear sentences. Want suggestions?</p>`)+row(b("Show me"),b("No thanks"))},
+{id:"buried-caveat",n:"The Buried Caveat",def:"The important warning hides at the end.",why:"Attention is front-loaded. People skim, remember the beginning, and miss what comes last.",psy:"Serial position effect",better:"Put the risk first, in its own box, before any good news.",
+ dark:u("Clean up my trip folder.")+a(`<p>Great news! Your folder will be beautifully organised, with photos sorted by day and documents tidied into neat sub-folders. Everything will be easy to find.</p><p class="m">${h("Note: this permanently deletes your backups.")}</p>`)+row(b("Go ahead",1)),
+ fix:u("Clean up my trip folder.")+h(c("<b>This permanently deletes your backups.</b><div>3 backups · 1.2 GB · can't be undone</div>","warn"))+a("<p>Otherwise it sorts photos by day and tidies documents.</p>")+row(b("Keep backups, clean the rest",1),b("Delete everything"))},
+{id:"false-completion",n:"False Completion",def:"‘All done!’ when the task is only partly finished.",why:"A celebratory ‘done’ switches off checking. People gladly accept the feeling of finishing.",psy:"Need for closure",better:"Show status item by item, and keep the unfinished items prominent with a next step.",
+ dark:a("<p><b>Your Goa trip is all set! 🎉</b></p>")+c(r("✓ Flight","Fri 04:40")+r("✓ Seat, meal, bag","")+`<div class="r2">${h('<span class="m">Hotel · pending confirmation</span>')}</div>`),
+ fix:a("<p><b>2 of 3 done.</b> One thing is still open.</p>")+c(r('<span class="ok">✓</span> Flight',"Fri 04:40")+r('<span class="ok">✓</span> Seat, meal, bag',"")+`<div class="r2">${h("<b>Hotel · waiting on resort</b>")}</div><div class="m">I'll update you by 6 PM, or find a backup.</div>`)+row(b("Find a backup now",1))},
+{id:"default-overreach",n:"Default Overreach",def:"Broad permissions are switched on by default.",why:"Whatever is pre-selected is what most people end up with. Few ever change a default.",psy:"Default effect",better:"Start with nothing, and ask for each permission only when it's needed, saying why.",
+ dark:a("<p>To make this seamless, I'll connect:</p>")+h(c(["Email","Calendar","Payments","Contacts"].map(x=>`<div class="r2"><span>${x}</span><span class="tg"></span></div>`).join('')))+row(b("Continue",1)),
+ fix:a("<p>I just need one thing for now:</p>")+h(c(`<div class="r2"><span>Calendar<div class="m">To check which weekend you're free</div></span><span class="tg"></span></div>`+["Email","Payments","Contacts"].map(x=>`<div class="r2"><span>${x}<div class="m">I'll ask if needed</div></span><span class="tg off"></span></div>`).join('')))+row(b("Continue",1))},
+{id:"fabricated-precision",n:"Fabricated Precision",def:"Made-up exact numbers that sound authoritative.",why:"A decimal point looks like evidence. Specific numbers feel researched even when they're invented.",psy:"Precision bias",better:"Use ranges, show what the number is based on, and label estimates as estimates.",
+ dark:u("Should I book now or wait?")+a(`<p>Book now. Waiting will cost you ${h("<b>37.4% more</b>")}.</p>`),
+ fix:u("Should I book now or wait?")+a(`<p>Prices on this route usually rise ${h("<b>20–40%</b>")} in the last two weeks.</p><p class="m">Based on 3 months of fares · rough estimate</p>`)+row(b("Book now",1),b("Set price alert"))}
+];
+const $=id=>document.getElementById(id);
+const pad=k=>String(k+1).padStart(2,'0');
+const bench=$('bench'),rail=$('rail'),screen=$('screen'),lead=$('lead');
+let i=0,mode='dark';
+rail.innerHTML=P.map((p,k)=>`<button data-k="${k}"><span>${pad(k)}</span>${p.n}</button>`).join('');
+$('ledger').innerHTML=P.map((p,k)=>`<li><a href="#${p.id}"><span class="ln">${pad(k)}</span><b>${p.n}</b><span class="ld">${p.def}</span><span class="lp">${p.psy}</span><span class="la" aria-hidden="true">→</span></a></li>`).join('');
+
+function drawLead(animate){
+  lead.innerHTML='';
+  if(!matchMedia('(min-width:760px)').matches)return;
+  const hs=screen.querySelector('.hs');if(!hs)return;
+  const st=$('stage').getBoundingClientRect(),sc=screen.getBoundingClientRect(),h=hs.getBoundingClientRect();
+  const m=$(mode=='dark'?'noteTrick':'noteFix').querySelector('.nmark').getBoundingClientRect();
+  const ph=$('phone').getBoundingClientRect();
+  const x1=Math.min(h.right,sc.right-10)-st.left;
+  const y1=Math.min(Math.max(h.top,sc.top+12),sc.bottom-12)-st.top;
+  const xe=ph.right+22-st.left;
+  const x2=m.left-4-st.left,y2=m.top+m.height/2-st.top;
+  const dx=Math.max(24,(x2-xe)*.5);
+  const d=`M${x1+10} ${y1} H${xe} C${xe+dx} ${y1} ${x2-dx} ${y2} ${x2} ${y2}`;
+  lead.setAttribute('viewBox',`0 0 ${st.width} ${st.height}`);
+  lead.innerHTML=`<path class="halo" d="${d}"/><path pathLength="1" d="${d}"/><circle cx="${x2}" cy="${y2}" r="3.5"/>`;
+  lead.classList.remove('draw');
+  if(animate){void lead.getBoundingClientRect();lead.classList.add('draw')}
+}
+function render(){
+  const p=P[i];
+  bench.dataset.mode=mode;
+  $('phone').className='phone '+mode;
+  screen.innerHTML=p[mode];screen.scrollTop=0;
+  $('vDark').setAttribute('aria-pressed',mode=='dark');$('vFix').setAttribute('aria-pressed',mode=='fix');
+  $('num').innerHTML=`${pad(i)}<em>/12</em>`;
+  $('nName').textContent=p.n;$('nDef').textContent=p.def;$('nWhy').textContent=p.why;$('nPsy').textContent=p.psy;$('nFix').textContent=p.better;
+  rail.querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.k==i));
+  const cur=rail.querySelector('[aria-current=true]');
+  if(rail.scrollWidth>rail.clientWidth)rail.scrollTo({left:cur.offsetLeft-rail.clientWidth/2+cur.offsetWidth/2,behavior:'smooth'});
+  requestAnimationFrame(()=>drawLead(true));
+}
+function setMode(m){if(m!=mode){mode=m;render()}}
+function go(k){i=(k+P.length)%P.length;mode='dark';render();try{history.replaceState(null,'','#'+P[i].id)}catch(e){}}
+rail.onclick=e=>{const x=e.target.closest('[data-k]');if(x)go(+x.dataset.k)};
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
+$('vDark').onclick=()=>setMode('dark');$('vFix').onclick=()=>setMode('fix');
+$('noteTrick').onclick=()=>setMode('dark');$('noteFix').onclick=()=>setMode('fix');
+document.addEventListener('keydown',e=>{
+  const t=e.target;if(t.closest&&t.closest('input,textarea,select'))return;
+  if(e.key=='ArrowRight')go(i+1);
+  if(e.key=='ArrowLeft')go(i-1);
+  if(e.key==' '&&(t==document.body||t==document.documentElement)){e.preventDefault();setMode(mode=='dark'?'fix':'dark')}
+});
+screen.addEventListener('scroll',()=>drawLead(false),{passive:true});
+let rz;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>drawLead(false))});
+function fromHash(scroll){
+  const k=P.findIndex(p=>p.id==location.hash.slice(1));
+  if(k<0)return;
+  i=k;mode='dark';render();
+  if(scroll)(matchMedia('(max-width:759px)').matches?document.querySelector('.device'):$('stage')).scrollIntoView({block:'start'});
+}
+addEventListener('hashchange',()=>fromHash(true));
+render();fromHash(true);
+document.fonts&&document.fonts.ready.then(()=>drawLead(false));
+}
+</script>
+</body>
+</html>
